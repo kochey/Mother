@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt Maker</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar no-print">
+    <span class="brand">Receipt Maker</span>
+    <button id="themeBtn" class="btn ghost" type="button">Night mode</button>
+  </div>
+
+  <section class="receipt" id="receipt">
+    <input id="title" class="title" value="My Business" aria-label="Business title" spellcheck="false">
+    <p class="stamp" id="stamp"></p>
+
+    <div class="tools no-print">
+      <input id="search" type="search" placeholder="Search items" aria-label="Search items">
+      <button id="addBtn" class="btn" type="button">Add row</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th class="num">Quantity</th>
+            <th class="num price-h">Unit price (₦)</th>
+            <th class="num">Total (₦)</th>
+            <th class="no-print"><span class="sr">Delete</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="noMatch" class="empty" hidden>No items match your search.</p>
+    </div>
+
+    <div class="grand">
+      <span>Grand total</span>
+      <strong id="grand">₦0.00</strong>
+    </div>
+  </section>
+
+  <div class="actions no-print">
+    <button id="saveBtn" class="btn primary" type="button">Save record</button>
+    <button id="newBtn" class="btn" type="button">New receipt</button>
+    <button id="pdfBtn" class="btn" type="button">Download PDF</button>
+    <button id="xlsBtn" class="btn" type="button">Download Excel</button>
+    <button id="printBtn" class="btn" type="button">Print receipt</button>
+  </div>
+  <p id="msg" class="msg no-print" role="status"></p>
+
+  <section class="records no-print">
+    <h2>Saved records</h2>
+    <ul id="recordList"></ul>
+    <p id="noRecords" class="empty">Nothing saved yet. Fill in a receipt and choose Save record.</p>
+  </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
