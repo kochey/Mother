@@ -1,67 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Receipt Maker</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-</head>
-<body>
-<div class="shell">
-  <div class="topbar no-print">
-    <span class="brand">Receipt Maker</span>
-    <button id="themeBtn" class="btn ghost" type="button">Night mode</button>
-  </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MBW</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="data:image/png;base64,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"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="topbar no-print">
+        <!-- <span class="brand"><img src="logo.svg" alt="" width="44" height="44"> MBW</span> -->
+        <span class="brand" tabindex="0" title="Mummy Business Website">
+          <img src="logo.svg" alt="" width="44" height="44" />
+          <span class="text">
+            <span class="short">MBW</span>
+            <span class="full">Mummy Business Website</span>
+          </span>
+        </span>
+        <!-- <button id="themeBtn" class="btn ghost" type="button">
+          Night mode
+        </button> -->
+        <button
+          id="themeBtn"
+          class="theme-toggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Night mode"
+        >
+          <span class="thumb">
+            <svg
+              class="sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+            <svg
+              class="moon"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </span>
+        </button>
+      </div>
 
-  <section class="receipt" id="receipt">
-    <input id="title" class="title" value="My Business" aria-label="Business title" spellcheck="false">
-    <p class="stamp" id="stamp"></p>
+      <section class="receipt" id="receipt">
+        <input
+          id="title"
+          class="title"
+          value="My Business"
+          aria-label="Business title"
+          spellcheck="false"
+        />
+        <p class="stamp" id="stamp"></p>
 
-    <div class="tools no-print">
-      <input id="search" type="search" placeholder="Search items" aria-label="Search items">
-      <button id="addBtn" class="btn" type="button">Add row</button>
+        <div class="tools no-print">
+          <input
+            id="search"
+            type="search"
+            placeholder="Search items"
+            aria-label="Search items"
+          />
+          <button id="addBtn" class="btn" type="button">Add row</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th class="num">Quantity</th>
+                <th class="num price-h">Unit price (₦)</th>
+                <th class="num">Total (₦)</th>
+                <th class="no-print"><span class="sr">Delete</span></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="noMatch" class="empty" hidden>No items match your search.</p>
+        </div>
+
+        <div class="grand">
+          <span>Grand total</span>
+          <strong id="grand">₦0.00</strong>
+        </div>
+      </section>
+
+      <div class="actions no-print">
+        <button id="saveBtn" class="btn primary" type="button">
+          Save record
+        </button>
+        <button id="newBtn" class="btn" type="button">New receipt</button>
+        <button id="pdfBtn" class="btn" type="button">Download PDF</button>
+        <button id="xlsBtn" class="btn" type="button">Download Excel</button>
+        <button id="printBtn" class="btn" type="button">Print receipt</button>
+      </div>
+      <p id="msg" class="msg no-print" role="status"></p>
+
+      <section class="records no-print">
+        <h2>Saved records</h2>
+        <ul id="recordList"></ul>
+        <p id="noRecords" class="empty">
+          Nothing saved yet. Fill in a receipt and choose Save record.
+        </p>
+      </section>
     </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th class="num">Quantity</th>
-            <th class="num price-h">Unit price (₦)</th>
-            <th class="num">Total (₦)</th>
-            <th class="no-print"><span class="sr">Delete</span></th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <p id="noMatch" class="empty" hidden>No items match your search.</p>
-    </div>
-
-    <div class="grand">
-      <span>Grand total</span>
-      <strong id="grand">₦0.00</strong>
-    </div>
-  </section>
-
-  <div class="actions no-print">
-    <button id="saveBtn" class="btn primary" type="button">Save record</button>
-    <button id="newBtn" class="btn" type="button">New receipt</button>
-    <button id="pdfBtn" class="btn" type="button">Download PDF</button>
-    <button id="xlsBtn" class="btn" type="button">Download Excel</button>
-    <button id="printBtn" class="btn" type="button">Print receipt</button>
-  </div>
-  <p id="msg" class="msg no-print" role="status"></p>
-
-  <section class="records no-print">
-    <h2>Saved records</h2>
-    <ul id="recordList"></ul>
-    <p id="noRecords" class="empty">Nothing saved yet. Fill in a receipt and choose Save record.</p>
-  </section>
-</div>
-<script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>

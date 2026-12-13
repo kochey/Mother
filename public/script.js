@@ -28,11 +28,17 @@
   setInterval(tick, 1000);
 
   /* ---------- theme ---------- */
-  function setTheme(t) {
+  // function setTheme(t) {
+  //   document.documentElement.setAttribute("data-theme", t);
+  //   $("themeBtn").textContent = t === "dark" ? "Day mode" : "Night mode";
+  //   store(THEME, t);
+  // }
+    function setTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
-    $("themeBtn").textContent = t === "dark" ? "Day mode" : "Night mode";
+    $("themeBtn").setAttribute("aria-checked", t === "dark");
     store(THEME, t);
   }
+  
   setTheme(load(THEME) || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   $("themeBtn").onclick = function () {
     setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
